@@ -4,32 +4,42 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class BookTest {
+    Author author = new Author("Marit", "marit@someEmail.com", "marit.someWebsite.com");
+
     @Test
     public void shouldCheckOutIfAvailable() {
-        Book book = new Book("JUnit Rocks");
-        Assertions.assertEquals("item has been checked out", book.checkOut());
+        Item item = new Book("JUnit Rocks", author);
+        Assertions.assertEquals("item has been checked out", item.checkOut());
     }
 
     @Test
     public void shouldDeclineIfNotAvailableToCheckout() {
-        Book book = new Book("JUnit Rocks");
-        book.checkOut();
+        Item item = new Book("JUnit Rocks", author);
+        item.checkOut();
 
-        Assertions.assertEquals("item is currently on loan", book.checkOut());
+        Assertions.assertEquals("item is currently on loan", item.checkOut());
     }
 
     @Test
     public void shouldCheckInIfOnLoan() {
-        Book book = new Book("JUnit Rocks");
-        book.checkOut();
+        Item item = new Book("JUnit Rocks", author);
+        item.checkOut();
 
-        Assertions.assertEquals("item has been checked in", book.checkIn());
+        Assertions.assertEquals("item has been checked in", item.checkIn());
     }
 
     @Test
     public void shouldDeclineCheckInIfNotOnLoan() {
-        Book book = new Book("JUnit Rocks");
+        Item item = new Book("JUnit Rocks", author);
 
-        Assertions.assertEquals("item is not currently on loan", book.checkIn());
+        Assertions.assertEquals("item is not currently on loan", item.checkIn());
+    }
+
+    @Test
+    public void shouldGetAuthorInformation() {
+        Book book = new Book("JUnit Rocks", author);
+        Assertions.assertEquals("Marit", book.getAuthor().getName());
+        Assertions.assertEquals("marit@someEmail.com", book.getAuthor().getContactInformation());
+        Assertions.assertEquals("marit.someWebsite.com", book.getAuthor().getWebsite());
     }
 }
